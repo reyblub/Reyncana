@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Reyncana: mulai server lokal",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "server/server.mjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PORT": "8080"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "reyncana-api",
+        "pattern": {
+          "regexp": "^(.+?):(\\d+): (.+)$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Menjalankan REST API Reyncana",
+          "endsPattern": "^REST API Reyncana berjalan di http://127\\.0\\.0\\.1:8080\\s*$"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Reyncana: hubungkan USB",
+      "type": "process",
+      "command": "adb",
+      "args": [
+        "reverse",
+        "tcp:8080",
+        "tcp:8080"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Reyncana: siapkan HP USB",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Reyncana: hubungkan USB",
+        "Reyncana: mulai server lokal"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

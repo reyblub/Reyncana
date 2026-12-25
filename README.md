@@ -1,72 +1,481 @@
 # Reyncana 2.0
 
-Aplikasi Flutter untuk Android dengan tampilan gelap bergaya iOS, jadwal latihan, katalog 1.324 gerakan, jurnal, riwayat sesi, dan progres. Antarmuka menggunakan bahasa Inggris. Ketuk ikon **Appearance** di samping judul **Today** untuk mengganti tema atau figur anatomi.
+**Reyncana** merupakan aplikasi manajemen kebugaran berbasis Flutter untuk perangkat Android yang dirancang untuk membantu pengguna mengelola program latihan, mencatat aktivitas kebugaran, menyusun jurnal, serta memantau perkembangan fisik secara terstruktur.
 
-## Jalankan di VS Code
+Aplikasi ini mengusung antarmuka bergaya iOS dengan dominasi tema gelap dan mendukung kustomisasi tampilan melalui pengaturan *Appearance*, termasuk pilihan tema dan figur anatomi.
 
-1. Ekstrak ZIP lalu buka folder **Reyncana** yang berisi `pubspec.yaml` lewat **File → Open Folder**.
-2. Gunakan Flutter SDK 3.50.1, ekstensi **Flutter** untuk VS Code, Node.js 18 atau lebih baru, serta Android SDK. Untuk build ini, pasang platform Android SDK 34 dan 36 di SDK Manager. Cek pemasangan dengan `flutter doctor -v`.
-3. Buka terminal VS Code dan jalankan `flutter pub get`.
-4. Nyalakan emulator lewat Android Studio Device Manager. Di VS Code pilih emulator itu melalui **Flutter: Select Device**. Pada panel **Run and Debug**, pilih **Reyncana · Emulator Android**, lalu tekan **F5**. VS Code menyalakan REST API lokal di port 8080 dan menjalankan aplikasi.
-5. Untuk HP fisik, aktifkan USB debugging, sambungkan kabel dan setujui koneksi. Pastikan `adb devices` menampilkan satu perangkat berstatus `device`. Pilih HP itu di VS Code lalu jalankan **Reyncana · HP lewat USB**. Konfigurasi ini menjalankan `adb reverse` secara otomatis. Pastikan `adb` tersedia di PATH.
+Reyncana 2.0 menghadirkan sejumlah fitur utama, meliputi:
 
-REST API menyimpan data di `server/data/reyncana.json`. Kamu bisa mengecek koneksi di laptop lewat `http://127.0.0.1:8080/health`. Jika port 8080 sedang dipakai server yang kamu jalankan manual, tutup terminal server manual itu sebelum menekan F5. Untuk menghentikan server yang dimulai VS Code, gunakan **Tasks: Terminate Task**.
+- **Workout Management:** Pengelolaan jadwal, program latihan, dan pencatatan sesi olahraga.
+- **Exercise Catalog:** Katalog berisi 1.324 gerakan latihan beserta informasi otot sasaran, peralatan, dan instruksi pelaksanaan.
+- **Workout Journal:** Pencatatan refleksi harian yang dapat dihubungkan dengan sesi latihan.
+- **Activity History:** Riwayat latihan, lari, berjalan kaki, dan aktivitas harian.
+- **Progress Tracking:** Pemantauan perkembangan aktivitas, volume latihan, serta berat badan.
+- **Body Visualization:** Visualisasi anatomi tubuh bagian depan dan belakang untuk membantu identifikasi kelompok otot.
 
-## Menjalankan lewat terminal
+Antarmuka aplikasi menggunakan bahasa Inggris.
 
-Jika memakai emulator Android Studio, jalankan `node server/server.mjs` di terminal pertama. Di terminal kedua, dari folder proyek jalankan:
+---
 
-~~~sh
+## 1. Persyaratan Sistem dan Lingkungan Pengembangan
+
+Sebelum menjalankan proyek, pastikan perangkat telah memenuhi persyaratan berikut.
+
+| Komponen | Persyaratan |
+|---|---|
+| Framework | Flutter SDK 3.50.1 |
+| Bahasa Pemrograman | Dart |
+| Runtime Backend | Node.js 18 atau lebih baru |
+| Platform | Android |
+| Android SDK | Platform API 34 dan 36 |
+| IDE | Visual Studio Code |
+| Ekstensi IDE | Flutter |
+| Android Emulator | Android Studio Device Manager |
+
+Pastikan Flutter SDK, Android SDK, dan Android Debug Bridge (ADB) telah terkonfigurasi dengan benar.
+
+Untuk memeriksa lingkungan pengembangan, jalankan:
+
+```sh
+flutter doctor -v
+```
+
+## 2. Instalasi dan Konfigurasi Proyek
+
+### 2.1 Membuka Proyek
+
+1. Ekstrak arsip ZIP proyek.
+2. Buka Visual Studio Code.
+3. Pilih **File → Open Folder**.
+4. Pilih direktori `Reyncana` yang berisi file `pubspec.yaml`.
+
+Pastikan direktori yang dibuka merupakan root project, bukan subdirektori di dalam proyek.
+
+### 2.2 Instalasi Dependensi
+
+Buka terminal pada direktori utama proyek, kemudian jalankan:
+
+```sh
+flutter pub get
+```
+
+Perintah tersebut digunakan untuk mengunduh dan mengonfigurasi seluruh dependensi Flutter yang tercantum dalam `pubspec.yaml`.
+
+### 2.3 Konfigurasi Android Emulator
+
+1. Buka Android Studio.
+2. Masuk ke **Device Manager**.
+3. Jalankan emulator Android yang tersedia.
+4. Kembali ke Visual Studio Code.
+5. Pilih perangkat melalui **Flutter: Select Device**.
+6. Buka panel **Run and Debug**.
+7. Pilih konfigurasi **Reyncana · Emulator Android**.
+8. Tekan `F5` untuk memulai aplikasi.
+
+Konfigurasi tersebut secara otomatis menjalankan REST API lokal pada port `8080` sekaligus menjalankan aplikasi Flutter.
+
+### 2.4 Konfigurasi Perangkat Android Fisik
+
+Untuk menjalankan aplikasi melalui perangkat Android fisik:
+
+1. Aktifkan **Developer Options** dan **USB Debugging** pada perangkat.
+2. Hubungkan perangkat ke komputer menggunakan kabel USB.
+3. Setujui permintaan otorisasi debugging.
+4. Periksa koneksi perangkat menggunakan:
+
+```sh
+adb devices
+```
+
+Pastikan perangkat terdeteksi dengan status `device`.
+
+5. Pilih perangkat melalui **Flutter: Select Device**.
+6. Pada panel **Run and Debug**, pilih konfigurasi **Reyncana · HP lewat USB**.
+
+Konfigurasi ini menjalankan `adb reverse` secara otomatis untuk meneruskan koneksi port API dari perangkat Android ke komputer. Pastikan ADB telah tersedia melalui PATH sistem.
+
+---
+
+## 3. Menjalankan Aplikasi Melalui Terminal
+
+Selain menggunakan konfigurasi Run and Debug, aplikasi dapat dijalankan secara manual melalui terminal.
+
+### 3.1 Android Emulator
+
+Gunakan dua terminal terpisah.
+
+**Terminal 1 – Menjalankan REST API**
+
+```sh
+node server/server.mjs
+```
+
+**Terminal 2 – Menjalankan Flutter**
+
+```sh
 flutter pub get
 flutter run
-~~~
+```
 
-Pada HP USB, gunakan dua perintah ini di terminal kedua:
+### 3.2 Perangkat Android Fisik melalui USB
 
-~~~sh
+Jalankan perintah berikut pada terminal kedua setelah REST API aktif:
+
+```sh
 adb reverse tcp:8080 tcp:8080
 flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8080/api/v1
-~~~
+```
 
-## Alur demo
+### 3.3 Pemeriksaan REST API
 
-1. Buka **Today → Exercises**, ketuk otot pada figur depan atau belakang, lalu cari gerakan. **+ Plan** menambahkan gerakan ke rencana pada tanggal yang dipilih. **Added** menunjukkan gerakan tersebut sudah masuk. Ketuk nama gerakan untuk membaca instruksi atau melihat ilustrasi.
-2. Kembali ke **Today** dan ketuk **Start**. Isikan berat badan atau pilih **Start without logging weight**. Gerakan dalam rencana sudah masuk ke sesi. Tambahkan beban dan repetisi, tandai sedikitnya satu set selesai, lalu ketuk **Save Workout**.
-3. Buka **Log**, pilih sesi, ketuk **Edit Workout**, ubah isinya, dan simpan. Pilih **Write a Reflection** untuk menautkan jurnal. Hapus sesi melalui **Delete**. Jurnal tetap dapat dibuka dan tautan ke sesi tersebut dilepaskan.
-4. Di **Journal**, pilih tanggal lalu **+ Note** untuk menulis refleksi. **Schedule Workout** tersedia untuk menyusun rencana, termasuk tanggal mendatang. Di **Log → + Log**, Quick Actions juga menyediakan lari, jalan kaki, dan total langkah.
-5. Di **Progress**, bandingkan minggu atau bulan, lihat berat badan dan volume tiap otot. Ketuk sel pada kalender aktivitas untuk membuka riwayat tanggal itu. Di **Today → Body Weight**, **Goal** menyimpan target pada perangkat dan **+ Log** memperbarui pengukuran hari yang dipilih.
+REST API menyediakan endpoint pemeriksaan kesehatan layanan:
 
-## Penyimpanan dan REST API
+```text
+http://127.0.0.1:8080/health
+```
 
-Flutter menyimpan salinan data dan antrean perubahan pada perangkat, terpisah menurut akun dan alamat server. Saat server tersedia, perubahan diteruskan dengan `POST`, `PUT`, atau `DELETE`, lalu aplikasi membaca data melalui `GET`. Tombol status di Today menampilkan jumlah perubahan tertunda, pesan kegagalan, dan **Sync now**. Perubahan yang ditolak server dapat dikoreksi atau dibatalkan dari status sinkronisasi. Pengukuran berat badan disinkronkan. Target berat disimpan pada perangkat.
+Data aplikasi disimpan pada:
 
-| Koleksi di bawah `/api/v1` | Isi |
-| --- | --- |
-| `workout-sessions` | Sesi kekuatan, set, gerakan, repetisi, beban, dan durasi |
-| `journal-entries` | Refleksi harian dan tautan ke sesi |
-| `calendar-plans` | Rencana per tanggal, jadwal, dan ID gerakan |
-| `activities` | Sesi lari dan jalan kaki |
-| `daily-step-totals` | Total langkah harian |
-| `body-weights` | Satu pengukuran berat badan per tanggal |
+```text
+server/data/reyncana.json
+```
 
-Semua koleksi mendukung GET, POST, PUT, dan DELETE. Gunakan `GET /nama-koleksi/:id` untuk detail dan `GET /nama-koleksi?date=YYYY-MM-DD` untuk memfilter tanggal. Saat demo, periksa koleksi dari peramban laptop, misalnya `http://127.0.0.1:8080/api/v1/workout-sessions`.
+**Catatan operasional:**
 
-## Katalog dan bodymap
+- Pastikan port `8080` tidak sedang digunakan oleh layanan lain.
+- Apabila REST API telah dijalankan secara manual, hentikan proses tersebut sebelum menjalankan konfigurasi F5 yang juga menginisialisasi server.
+- Untuk menghentikan server yang dijalankan melalui VS Code, gunakan perintah **Tasks: Terminate Task**.
 
-Data nama, otot, peralatan dan instruksi tersimpan dalam `assets/catalog/exercises.json`. Figur anatomi asli Reyncana untuk pria dan wanita, depan dan belakang, digunakan di katalog, detail gerakan, dan progres. Gambar postur JPG dan animasi GIF dimuat dari sumber media openGym melalui HTTPS. Saat media belum tersedia, aplikasi menampilkan figur anatomi lokal dengan otot sasaran dan instruksi tetap dapat dibaca. Alamat sumber media dapat diatur dengan `--dart-define=EXERCISE_MEDIA_URL=https://host/path` yang menyediakan folder `images` dan `videos`.
+---
 
-## Pemeriksaan proyek
+## 4. Panduan Demonstrasi Fitur
 
-~~~sh
+Bagian ini menjelaskan alur penggunaan fitur utama aplikasi sebagai panduan pengujian dan demonstrasi.
+
+### 4.1 Exercise Catalog dan Workout Planning
+
+1. Buka halaman **Today → Exercises**.
+2. Pilih kelompok otot melalui figur anatomi bagian depan atau belakang.
+3. Gunakan fitur pencarian untuk menemukan gerakan latihan.
+4. Pilih **+ Plan** untuk menambahkan gerakan ke rencana latihan pada tanggal yang dipilih.
+5. Status **Added** menunjukkan bahwa gerakan telah berhasil dimasukkan ke dalam rencana.
+6. Ketuk nama gerakan untuk membuka detail, instruksi pelaksanaan, dan ilustrasi.
+
+### 4.2 Memulai dan Menyimpan Sesi Latihan
+
+1. Kembali ke halaman **Today**.
+2. Pilih **Start** untuk memulai sesi latihan.
+3. Masukkan berat badan atau pilih **Start without logging weight** untuk melanjutkan tanpa mencatat pengukuran.
+4. Gerakan yang telah dimasukkan ke dalam rencana otomatis tersedia pada sesi latihan.
+5. Masukkan beban dan jumlah repetisi untuk setiap set.
+6. Tandai set yang telah diselesaikan.
+7. Pilih **Save Workout** untuk menyimpan sesi latihan.
+
+### 4.3 Pengelolaan Riwayat Latihan
+
+Halaman **Log** menyediakan akses ke riwayat sesi latihan yang telah tersimpan.
+
+Fungsionalitas yang tersedia:
+
+- **Edit Workout:** Mengubah informasi dan detail sesi latihan.
+- **Write a Reflection:** Menghubungkan sesi latihan dengan entri jurnal.
+- **Delete:** Menghapus sesi latihan.
+
+Apabila sesi latihan dihapus, entri jurnal yang terkait tetap dipertahankan. Hubungan antara jurnal dan sesi tersebut akan dilepaskan.
+
+### 4.4 Journal dan Penjadwalan Latihan
+
+Halaman **Journal** digunakan untuk mencatat refleksi dan aktivitas harian.
+
+Fitur yang tersedia:
+
+- Memilih tanggal untuk melihat catatan harian.
+- Menggunakan **+ Note** untuk membuat entri jurnal baru.
+- Menggunakan **Schedule Workout** untuk menyusun rencana latihan, termasuk jadwal pada tanggal mendatang.
+
+Selain itu, halaman **Log → + Log** menyediakan Quick Actions untuk mencatat aktivitas lari, berjalan kaki, dan total langkah harian.
+
+### 4.5 Progress Tracking dan Body Weight
+
+Halaman **Progress** menyediakan visualisasi perkembangan kebugaran berdasarkan data yang telah dicatat.
+
+Fitur utama meliputi:
+
+- Perbandingan progres berdasarkan periode mingguan dan bulanan.
+- Pemantauan perubahan berat badan.
+- Visualisasi volume latihan berdasarkan kelompok otot.
+- Kalender aktivitas untuk melihat riwayat berdasarkan tanggal.
+
+Setiap sel pada kalender aktivitas dapat dipilih untuk membuka riwayat aktivitas pada tanggal terkait.
+
+Pada halaman **Today → Body Weight**, tersedia dua fungsi utama:
+
+- **Goal:** Menetapkan target berat badan yang disimpan secara lokal pada perangkat.
+- **+ Log:** Mencatat atau memperbarui pengukuran berat badan berdasarkan tanggal yang dipilih.
+
+---
+
+## 5. Arsitektur Penyimpanan dan REST API
+
+Reyncana 2.0 menerapkan pendekatan penyimpanan lokal dan sinkronisasi dengan REST API untuk mendukung pengelolaan data aplikasi.
+
+### 5.1 Mekanisme Penyimpanan
+
+Aplikasi Flutter menyimpan salinan data dan antrean perubahan (*pending operations*) secara lokal pada perangkat.
+
+Penyimpanan tersebut dipisahkan berdasarkan akun pengguna dan alamat server yang digunakan.
+
+Ketika REST API tersedia, aplikasi akan meneruskan perubahan data melalui metode HTTP berikut:
+
+| Metode | Fungsi |
+|---|---|
+| GET | Mengambil data dari server. |
+| POST | Membuat data baru. |
+| PUT | Memperbarui data yang sudah tersimpan. |
+| DELETE | Menghapus data dari server. |
+
+Setelah perubahan berhasil diproses, aplikasi dapat mengambil kembali data dari server untuk memperbarui kondisi penyimpanan lokal.
+
+### 5.2 Sinkronisasi Data
+
+Halaman **Today** menyediakan indikator status sinkronisasi yang menampilkan:
+
+- Jumlah perubahan yang masih menunggu sinkronisasi.
+- Informasi kegagalan proses sinkronisasi.
+- Opsi **Sync now** untuk menjalankan sinkronisasi secara manual.
+
+Apabila perubahan ditolak oleh server, pengguna dapat melakukan koreksi atau membatalkan perubahan melalui antarmuka status sinkronisasi.
+
+Pengukuran berat badan termasuk dalam data yang disinkronkan dengan server, sedangkan target berat badan disimpan secara lokal pada perangkat.
+
+### 5.3 Struktur Endpoint REST API
+
+Seluruh endpoint utama menggunakan prefix:
+
+```text
+/api/v1
+```
+
+Berikut merupakan koleksi data yang tersedia:
+
+| Endpoint | Deskripsi |
+|---|---|
+| `workout-sessions` | Data sesi latihan, set, gerakan, repetisi, beban, dan durasi. |
+| `journal-entries` | Data refleksi harian dan hubungan dengan sesi latihan. |
+| `calendar-plans` | Rencana latihan berdasarkan tanggal, jadwal, dan ID gerakan. |
+| `activities` | Data aktivitas lari dan berjalan kaki. |
+| `daily-step-totals` | Rekapitulasi jumlah langkah harian. |
+| `body-weights` | Data pengukuran berat badan berdasarkan tanggal. |
+
+Seluruh koleksi mendukung operasi GET, POST, PUT, dan DELETE.
+
+### 5.4 Contoh Penggunaan Endpoint
+
+**Mengambil seluruh data sesi latihan:**
+
+```http
+GET /api/v1/workout-sessions
+```
+
+**Mengambil detail berdasarkan ID:**
+
+```http
+GET /api/v1/workout-sessions/:id
+```
+
+**Memfilter data berdasarkan tanggal:**
+
+```http
+GET /api/v1/workout-sessions?date=YYYY-MM-DD
+```
+
+Endpoint dapat diuji melalui browser atau REST API client.
+
+Contoh pemeriksaan koleksi sesi latihan melalui browser:
+
+```text
+http://127.0.0.1:8080/api/v1/workout-sessions
+```
+
+---
+
+## 6. Exercise Catalog dan Body Map
+
+### 6.1 Dataset Gerakan Latihan
+
+Data katalog latihan disimpan dalam format JSON pada direktori:
+
+```text
+assets/catalog/exercises.json
+```
+
+Dataset tersebut mencakup informasi:
+
+- Nama gerakan latihan.
+- Kelompok otot yang menjadi target.
+- Peralatan yang digunakan.
+- Instruksi pelaksanaan gerakan.
+
+Katalog menyediakan total **1.324 gerakan latihan** yang dapat digunakan untuk pencarian, penjadwalan, dan pencatatan sesi latihan.
+
+### 6.2 Visualisasi Anatomi
+
+Reyncana menggunakan ilustrasi anatomi yang dirancang khusus untuk aplikasi, dengan variasi figur pria dan wanita.
+
+Visualisasi tersedia dalam empat tampilan:
+
+- Figur pria bagian depan.
+- Figur pria bagian belakang.
+- Figur wanita bagian depan.
+- Figur wanita bagian belakang.
+
+Ilustrasi anatomi digunakan secara konsisten pada katalog latihan, halaman detail gerakan, dan visualisasi progres kelompok otot.
+
+### 6.3 Integrasi Media Eksternal
+
+Gambar postur latihan berformat JPG dan animasi GIF dimuat dari sumber media openGym melalui koneksi HTTPS.
+
+Apabila media eksternal tidak tersedia, aplikasi menggunakan ilustrasi anatomi lokal sebagai alternatif tampilan. Informasi otot sasaran dan instruksi latihan tetap dapat diakses.
+
+Alamat sumber media dapat dikonfigurasi menggunakan:
+
+```sh
+--dart-define=EXERCISE_MEDIA_URL=https://host/path
+```
+
+Sumber media yang digunakan harus menyediakan direktori:
+
+```text
+images/
+videos/
+```
+
+---
+
+## 7. Pengujian dan Validasi Proyek
+
+Proyek menyediakan beberapa perintah pengujian untuk memeriksa konsistensi kode, fungsionalitas aplikasi, dan layanan backend.
+
+Jalankan perintah berikut dari direktori utama proyek.
+
+### 7.1 Pengujian REST API
+
+```sh
 node --test server/server.test.mjs
+```
+
+Digunakan untuk menjalankan pengujian otomatis terhadap layanan REST API.
+
+### 7.2 Analisis Kode Flutter
+
+```sh
 flutter analyze
+```
+
+Digunakan untuk memeriksa potensi kesalahan, masalah struktur kode, dan rekomendasi analisis statis.
+
+### 7.3 Pengujian Flutter
+
+```sh
 flutter test
-~~~
+```
 
-Kode model dan konversi JSON ada di `lib/data`, pengelolaan state GetX dan sinkronisasi di `lib/reyncana_controller.dart`, serta formulir dan tampilan di `lib/ui`. Proyek UAS ini dikerjakan secara individu. Lampiran A laporan memuat dokumentasi antarmuka. Lampiran B merangkum lingkup pekerjaan dan alur demonstrasi. PRD, desain, dan arsitektur juga memuat rancangan versi pertama. Ikuti petunjuk di README ini untuk menjalankan versi 2.0.
+Digunakan untuk menjalankan pengujian otomatis pada bagian aplikasi Flutter yang telah memiliki test.
 
-## Mode akun opsional
+---
 
-Untuk memakai autentikasi Firebase, konfigurasi proyek Firebase dengan Email/Password dan nilai `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_PROJECT_ID` dan `FIREBASE_MESSAGING_SENDER_ID` melalui `--dart-define`, serta `--dart-define=USE_FIREBASE=true`. Instal dependensi server dengan `npm ci` di folder `server`, lalu jalankan server dengan variabel lingkungan `FIREBASE_PROJECT_ID` yang sama. Server memeriksa ID token dan verifikasi email, lalu menyimpan data per akun.
+## 8. Struktur Direktori dan Organisasi Kode
 
-Atribusi ilustrasi anatomi terdapat pada `THIRD_PARTY_NOTICES.md`.
+Kode sumber Reyncana 2.0 disusun berdasarkan pemisahan tanggung jawab antara pengelolaan data, state management, antarmuka pengguna, dan layanan backend.
+
+Komponen utama:
+
+| Direktori/File | Tanggung Jawab |
+|---|---|
+| `lib/data/` | Model data dan proses konversi JSON. |
+| `lib/reyncana_controller.dart` | Pengelolaan state menggunakan GetX dan mekanisme sinkronisasi data. |
+| `lib/ui/` | Komponen antarmuka dan halaman aplikasi. |
+| `assets/catalog/exercises.json` | Dataset katalog gerakan latihan. |
+| `server/server.mjs` | Implementasi REST API. |
+| `server/data/reyncana.json` | Penyimpanan data backend. |
+| `server/server.test.mjs` | Pengujian otomatis layanan backend. |
+
+Dokumentasi tambahan proyek meliputi:
+
+- **Lampiran A:** Dokumentasi antarmuka aplikasi.
+- **Lampiran B:** Rangkuman lingkup pekerjaan dan alur demonstrasi.
+- **PRD:** Product Requirements Document.
+- **Design Documentation:** Dokumentasi rancangan antarmuka.
+- **Architecture Documentation:** Dokumentasi arsitektur sistem.
+- **THIRD_PARTY_NOTICES.md:** Informasi atribusi dan lisensi aset pihak ketiga.
+
+Proyek ini merupakan tugas akhir semester (UAS) yang dikembangkan secara individu.
+
+---
+
+## 9. Konfigurasi Autentikasi Firebase (Opsional)
+
+Reyncana 2.0 menyediakan dukungan autentikasi berbasis Firebase sebagai konfigurasi opsional.
+
+Fitur ini memungkinkan pengelolaan data berdasarkan akun pengguna dengan mekanisme verifikasi identitas melalui Firebase Authentication.
+
+### 9.1 Persiapan Firebase
+
+Buat dan konfigurasi proyek Firebase dengan mengaktifkan metode autentikasi **Email/Password**.
+
+Siapkan nilai konfigurasi berikut:
+
+| Parameter | Keterangan |
+|---|---|
+| `FIREBASE_API_KEY` | API Key proyek Firebase. |
+| `FIREBASE_APP_ID` | Identitas aplikasi Firebase. |
+| `FIREBASE_PROJECT_ID` | Identitas proyek Firebase. |
+| `FIREBASE_MESSAGING_SENDER_ID` | Sender ID Firebase. |
+
+### 9.2 Konfigurasi Aplikasi Flutter
+
+Aktifkan mode Firebase menggunakan parameter berikut:
+
+```sh
+--dart-define=USE_FIREBASE=true
+```
+
+Sertakan seluruh nilai konfigurasi Firebase melalui parameter `--dart-define` ketika menjalankan atau membangun aplikasi.
+
+### 9.3 Konfigurasi Backend
+
+Masuk ke direktori server:
+
+```sh
+cd server
+```
+
+Instal dependensi backend:
+
+```sh
+npm ci
+```
+
+Jalankan REST API dengan variabel lingkungan `FIREBASE_PROJECT_ID` yang sama dengan konfigurasi proyek Firebase pada aplikasi Flutter.
+
+Pada mode ini, server melakukan validasi ID token dan status verifikasi email sebelum memproses permintaan data. Penyimpanan data juga dipisahkan berdasarkan akun pengguna.
+
+---
+
+## 10. Atribusi dan Lisensi
+
+Ilustrasi anatomi dan aset pihak ketiga yang digunakan dalam proyek ini mengikuti ketentuan atribusi dan lisensi sumber masing-masing.
+
+Informasi mengenai atribusi ilustrasi anatomi dan aset terkait dapat ditemukan pada:
+
+```text
+THIRD_PARTY_NOTICES.md
+```
+
+Penggunaan dan distribusi aset pihak ketiga harus tetap memperhatikan ketentuan lisensi yang berlaku.
+
+---
+
+**Reyncana 2.0 — Fitness Tracking and Workout Management Application**
+
+Dikembangkan menggunakan Flutter dan Dart dengan dukungan REST API untuk pengelolaan data latihan, jurnal, aktivitas, dan progres kebugaran.

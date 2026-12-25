@@ -28,7 +28,7 @@ adb reverse tcp:8080 tcp:8080
 flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8080/api/v1
 ~~~
 
-## Alur demo UAS
+## Alur demo
 
 1. Buka **Today → Exercises**, ketuk otot pada figur depan atau belakang, lalu cari gerakan. **+ Plan** menambahkan gerakan ke rencana pada tanggal yang dipilih. **Added** menunjukkan gerakan tersebut sudah masuk. Ketuk nama gerakan untuk membaca instruksi atau melihat ilustrasi.
 2. Kembali ke **Today** dan ketuk **Start**. Isikan berat badan atau pilih **Start without logging weight**. Gerakan dalam rencana sudah masuk ke sesi. Tambahkan beban dan repetisi, tandai sedikitnya satu set selesai, lalu ketuk **Save Workout**.
